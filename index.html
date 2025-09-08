@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewportfit=cover" />
+<title>Route Builder — PWA</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/
+leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/
+leaflet.draw.css" />
+<link rel="stylesheet" href="styles.css" />
+<meta name="theme-color" content="#0b74de" />
+</head>
+<body>
+<div id="app">
+<div id="map"></div>
+<div id="controls" class="controls">
+<button id="btn-start-route" class="big-btn">Créer/Reset route</button>
+<label class="big-btn" for="gpx-input">Importer GPX
+<input id="gpx-input" type="file" accept=".gpx" hidden>
+</label>
+<button id="btn-toggle-guidance" class="big-btn">Démarrer guidage</
+button>
+<button id="btn-voice-settings" class="big-btn">Voix</button>
+<button id="btn-download-gpx" class="big-btn">Exporter GPX</button>
+</div>
+<div id="edit-bar" class="edit-bar">
+<button id="btn-edit-toggle">Activer édition</button>
+<button id="btn-insert-point">Insérer point</button>
+<button id="btn-move-point">Déplacer point</button>
+<button id="btn-delete-point">Supprimer point</button>
+</div>
+<div id="voice-modal" class="modal hidden">
+
+<div class="modal-inner">
+<h3>Paramètres voix</h3>
+<label>Voix: <select id="voice-select"></select></label>
+<label>Débit: <input id="voice-rate" type="range" min="0.6" max="1.6"
+step="0.05" value="1"></label>
+<label>Volume: <input id="voice-volume" type="range" min="0" max="1"
+step="0.05" value="1"></label>
+<button id="voice-test" class="big-btn">Tester voix</button>
+<button id="voice-close" class="big-btn">Fermer</button>
+</div>
+</div>
+<div id="status" class="status">Chargement…</div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
