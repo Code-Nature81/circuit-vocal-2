@@ -1,31 +1,28 @@
 :root{
---accent:#e0245e;
---primary:#0b74de;
---bg:#0f1720;
+  --accent:#e0245e;
+  --primary:#0b74de;
+  --bg:#0f1720;
 }
-html,body,#app{height:100%;margin:0;background:lineargradient(180deg,#071021 0%, #0d1b2a 100%);font-family:Inter,system-ui,Segoe
-UI,Roboto,'Helvetica Neue',Arial}
-#map{position:fixed;inset:0}
-.controls{position:fixed;right:10px;top:10px;display:flex;flex-direction:column;gap:10px;z-index:1000}
-.big-btn{background:var(--primary);color:white;border-radius:14px;padding:
-14px 18px;font-size:16px;border:none;box-shadow:0 6px 18px rgba(11,116,222,
-0.25);min-width:64px}
-.big-btn input{display:none}
-.edit-bar{position:fixed;left:10px;top:10px;display:flex;flex-direction:column;gap:8px;z-index:1000}
-.edit-bar button{background:rgba(255,255,255,0.06);color:#fff;border-radius:
-10px;padding:10px;font-size:14px;border:1px solid rgba(255,255,255,0.06)}
-.status{position:fixed;left:50%;transform:translateX(-50%);bottom:
-16px;background:rgba(0,0,0,0.5);color:#fff;padding:10px 14px;border-radius:
-999px;z-index:1200}
-.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.5);z-index:2000}
+html,body,#app{height:100%;margin:0;background:var(--bg);font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+#map{position:fixed;inset:0;z-index:0}
 
+/* Glassmorphism */
+.glass{background:rgba(255,255,255,0.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:16px;}
+
+/* Barre flottante bas écran */
+.bottom-bar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:16px;padding:12px 16px;z-index:1000;}
+.fab-btn{width:56px;height:56px;border-radius:50%;border:none;background:var(--primary);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.3);}
+.fab-btn input{display:none}
+
+/* Edit bar */
+.edit-bar{position:fixed;top:80px;left:10px;display:flex;flex-direction:column;gap:10px;padding:12px;z-index:1000}
+.edit-bar button{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:8px 10px;font-size:14px;cursor:pointer}
+
+.status{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;color:#fff;padding:10px 14px;border-radius:999px;z-index:1200;font-size:14px}
+.gps{position:fixed;top:10px;right:10px;padding:8px 12px;color:#fff;font-size:13px;z-index:1200}
+
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:2000}
 .modal.hidden{display:none}
-.modal-inner{background:#0b1220;padding:18px;border-radius:12px;min-width:
-280px;color:#fff}
+.modal-inner{padding:18px;min-width:280px;color:#fff}
 .modal-inner label{display:block;margin-top:8px}
-@media (max-width:600px){
-.big-btn{padding:16px 20px;font-size:18px;border-radius:18px}
-.edit-bar{left:8px;top:auto;bottom:80px}
-}
-/* Leaflet tweaks for mobile */
-.leaflet-control-container .leaflet-top.leaflet-left{margin-top:72px}
+.big-btn{margin-top:12px;width:100%;padding:10px;border-radius:12px;border:none;background:var(--primary);color:white;font-size:16px;cursor:pointer}
